@@ -1,0 +1,51 @@
+:root{
+  --brand: #0d6efd;
+  --muted: #6c757d;
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+body{
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f8fafc;
+  color:#080707;
+}
+.bg-gradient{
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+}
+.card-product{
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card-product:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+}
+.card-product .card-body{
+  padding: 1rem;
+}
+.price{
+  font-weight:700;
+  color:var(--brand);
+}
+.badge-category{
+  font-size: 0.7rem;
+  padding:.35em .6em;
+  border-radius: 999px;
+}
+.header-hero{
+  min-height:180px;
+}
+.btn-outline-primary{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+}
+img.product-thumb{
+  height:200px;
+  object-fit:cover;
+  width:100%;
+}
+@media (max-width:576px){
+  img.product-thumb{ height:160px;}
+}

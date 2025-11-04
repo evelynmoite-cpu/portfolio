@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MOITE Store — Electronics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="images/logo.png" alt="MOITRONICS Logo" class="logo-img">
+      <div>
+        <div class="store-name">MOITRONICS </div>
+        <div class="tagline">Electronics &amp; Home Appliances</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button id="btn-shop">Shop</button>
+      <button id="btn-cart">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="catalog">
+        <div class="catalog-header">
+          <h1>Shop Electronics</h1>
+          <div class="muted">Phones, Laptops, TVs, Fridges, Audio &amp; Gaming</div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="cart-card">
+          <div class="cart-head">
+            <strong>Your Cart</strong>
+            <span class="muted">(<span id="cart-items">0</span> items)</span>
+          </div>
+
+          <div id="cart-list" class="cart-list"></div>
+
+          <div class="checkout">
+            <div class="muted">Subtotal</div>
+            <div class="subtotal">Ksh <span id="subtotal">0</span></div>
+
+            <label for="delivery-center">Delivery center</label>
+            <select id="delivery-center">
+              <option>Lodwar</option>
+              <option>Nairobi</option>
+              <option>Mombasa</option>
+              <option>Eldoret</option>
+            </select>
+
+            <label>Delivery option</label>
+            <div class="delivery-options">
+              <label><input type="radio" name="delivery" value="door" checked> Door delivery</label>
+              <label><input type="radio" name="delivery" value="pickup"> Pickup</label>
+            </div>
+
+            <label for="cust-name">Full name</label>
+            <input id="cust-name" placeholder="Your full name" />
+
+            <label for="cust-phone">Phone</label>
+            <input id="cust-phone" placeholder="+2547..." />
+
+            <label for="cust-address">Address / pickup note</label>
+            <textarea id="cust-address" rows="2" placeholder="House no, estate, or pickup note"></textarea>
+
+            <div class="actions-row">
+              <button id="pay-btn" class="btn-primary">Pay / Place order</button>
+              <button id="clear-btn" class="btn-ghost">Clear</button>
+            </div>
+
+            <div id="receipt-area"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="info-card">
+      <h3>How booking &amp; delivery works</h3>
+      <ol>
+        <li>Add items to the cart and choose delivery center &amp; option.</li>
+        <li>Fill contact details and address (or pickup info).</li>
+        <li>Click <strong>Pay / Place order</strong> — it simulates payment and shows a receipt.</li>
+        <li>Pickup: show order ID at chosen center. Door delivery: estimated 2–4 business days.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>MOITE ELECTRONICS</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

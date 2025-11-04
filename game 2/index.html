@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Matching Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1> Color Matching Game</h1>
+  <div id="game-container">
+    <div id="color-word">Press Start!</div>
+    <div class="color-buttons">
+      <button class="btn" id="red" style="background:red;"></button>
+      <button class="btn" id="blue" style="background:blue;"></button>
+      <button class="btn" id="green" style="background:green;"></button>
+      <button class="btn" id="yellow" style="background:yellow;"></button>
+      <button class="btn" id="purple" style="background:purple;"></button>
+    </div>
+    <div id="score">Score: 0</div>
+    <div id="timer">Time: 30</div>
+    <button id="start-btn">Start Game</button>
+  </div>
+
+  <!-- Congrats Popup -->
+  <div id="overlay"></div>
+  <div id="congrats-card">
+    <h2>🎉 Congratulations! 🎉</h2>
+    <p id="final-score"></p>
+    <p id="high-score"></p>
+    <p id="duration"></p>
+    <div class="stars" id="stars"></div>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

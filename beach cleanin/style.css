@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  color: #fff;
+  background-color: #004e64;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('ocean.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 50, 70, 0.6);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.org {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.title span {
+  display: block;
+  font-size: 2rem;
+  color: #aef;
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  background: #00b4d8;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0077b6;
+  transform: scale(1.05);
+}
+
+/* Section */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 60px 10%;
+  background: #013a4a;
+  align-items: center;
+  gap: 30px;
+}
+
+.info {
+  flex: 1;
+}
+
+.date {
+  color: #00d9ff;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.location {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  color: #aef;
+}
+
+.desc {
+  font-size: 1rem;
+  color: #def;
+}
+
+.image {
+  flex: 1;
+}
+
+.image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+footer {
+  background: #002b36;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 1rem;
+}
+
+footer a {
+  color: #00d9ff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

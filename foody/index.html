@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Turkana Fresh Foods — Harvesting Health, Naturally</title>
+  <meta name="description" content="Turkana Fresh Foods — organic produce from Lodwar. Order fresh fruits & vegetables online." />
+  <style>
+    /* ---------- BASIC RESET ---------- */
+    :root{
+      --green: #2f8f4a;
+      --leaf: #3aa66b;
+      --earth: #e9efe7;
+      --dark: #21312a;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.85);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:linear-gradient(180deg,var(--earth),#fff);color:var(--dark);line-height:1.45}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* ---------- HEADER ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,var(--green),var(--leaf));color:white;font-weight:700}
+    .brand h1{font-size:20px}
+    nav a{margin-left:16px;text-decoration:none;color:var(--dark);font-weight:600}
+    .cta{background:var(--green);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* ---------- HERO ---------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin:24px 0}
+    .hero .card{background:var(--glass);padding:24px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .hero h2{font-size:28px;margin-bottom:10px}
+    .hero p{color:var(--muted);margin-bottom:14px}
+    .hero img{width:100%;height:300px;object-fit:cover;border-radius:12px}
+
+    /* ---------- PRODUCTS ---------- */
+    .products{margin:20px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .product{background:white;border-radius:12px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,0.04);display:flex;flex-direction:column}
+    .product img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .product .meta{padding:8px 2px;flex:1;display:flex;flex-direction:column}
+    .price{font-weight:800;color:var(--leaf)}
+    .btn{display:inline-block;padding:8px 10px;border-radius:10px;text-decoration:none;text-align:center;font-weight:700}
+    .btn-green{background:var(--green);color:white}
+    .btn-outline{border:1px solid #ddd;color:var(--dark)}
+
+    /* ---------- CART ---------- */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--leaf);color:white;padding:12px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(50,50,50,0.2);cursor:pointer}
+    .cart-count{background:#fff;color:var(--leaf);padding:3px 7px;border-radius:10px;margin-left:8px;font-weight:700}
+    .cart-drawer{position:fixed;right:18px;bottom:72px;width:340px;max-height:70vh;background:white;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.12);overflow:auto;padding:12px;display:none}
+    .cart-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f2f2f2}
+
+    /* ---------- FORMS & FOOTER ---------- */
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid #ddd}
+    footer{margin-top:36px;padding:20px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .container{padding:16px}
+    }
+
+    /* success bar */
+    .success-bar{position:fixed;left:50%;transform:translateX(-50%);top:20px;background:linear-gradient(90deg,var(--leaf),var(--green));color:white;padding:10px 16px;border-radius:10px;display:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="success-bar" id="successBar">Order placed successfully!</div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TF</div>
+        <div>
+          <h1>Turkana Fresh Foods</h1>
+          <div style="color:var(--muted);font-size:12px">Harvesting Health, Naturally</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#sustainable">Sustainable Farming</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#order">Order Now</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="card">
+        <h2>Fresh organic produce from Lodwar, Turkana</h2>
+        <p>We grow and supply a variety of organic fruits, vegetables and herbs — sustainably and with community care. Order online for delivery or pick-up.</p>
+        <ul style="margin:12px 0;color:var(--muted)">
+          <li>Locally grown & certified organic practices</li>
+          <li>Delivery across Lodwar and surrounding areas</li>
+          <li>Community-driven farming initiatives</li>
+        </ul>
+        <a class="btn btn-green" href="#products" style="margin-right:8px">Shop Produce</a>
+        <a class="btn btn-outline" href="#sustainable">Learn about farming</a>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Fresh produce"/>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <h3 style="margin-bottom:12px">Our Products</h3>
+      <div class="grid" id="productsGrid">
+        <!-- products injected by JS -->
+      </div>
+    </section>
+
+    <section id="sustainable" style="margin-top:26px">
+      <h3>Sustainable Farming</h3>
+      <p style="color:var(--muted);margin-top:8px">We use organic, low-water techniques, composting, and native crop varieties to conserve soil and support the local community. We also train local farmers and run community programs to share knowledge.</p>
+    </section>
+
+    <section id="blog" style="margin-top:26px">
+      <h3>From our Blog</h3>
+      <article style="background:white;padding:14px;border-radius:10px;margin-top:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04)">
+        <h4>Easy organic salad ideas</h4>
+        <p style="color:var(--muted);margin-top:8px">Try seasonal salads using our fresh leafy greens — recipes perfect for families and gatherings.</p>
+        <a href="#" class="btn btn-outline" style="margin-top:10px;display:inline-block">Read more</a>
+      </article>
+    </section>
+
+    <section id="contact" style="margin-top:26px">
+      <h3>Contact Us</h3>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:10px">
+        <div>
+          <form id="contactForm">
+            <input type="text" id="contactName" placeholder="Your name" required />
+            <input type="email" id="contactEmail" placeholder="you@example.com" required />
+            <textarea id="contactMessage" rows="4" placeholder="Message or order details"></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn btn-green" type="submit">Send Message</button>
+              <div style="color:var(--muted);font-size:13px">Or email: alex@turkanafreshfoods.co.ke</div>
+            </div>
+          </form>
+        </div>
+
+        <aside style="background:white;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04)">
+          <h4>Contact Info</h4>
+          <p style="color:var(--muted);font-size:14px">Alex Lolem<br/>Lodwar, Turkana, Kenya<br/>Phone: +254 714 567 890</p>
+          <div style="margin-top:12px">
+            <strong>Follow us</strong>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <a href="#">Instagram</a>
+              <a href="#">Facebook</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Turkana Fresh Foods — Harvesting Health, Naturally</div>
+      <div style="text-align:right">Built by [Your Name] · <a href="#">Privacy</a></div>
+    </footer>
+  </div>
+
+  <!-- CART BUTTON & DRAWER -->
+  <button class="cart-btn" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
+  <div class="cart-drawer" id="cartDrawer">
+    <h4>Your Order</h4>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <strong>Total: KES <span id="cartTotal">0</span></strong>
+      <button class="btn btn-green" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL (simple) -->
+  <div id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center">
+    <div style="background:white;padding:20px;border-radius:12px;width:420px;max-width:90%">
+      <h3>Checkout</h3>
+      <form id="checkoutForm">
+        <input type="text" id="buyerName" placeholder="Full name" required />
+        <input type="tel" id="buyerPhone" placeholder="Phone number" required />
+        <select id="fulfillment" required>
+          <option value="delivery">Delivery</option>
+          <option value="pickup">Pick-up</option>
+        </select>
+        <textarea id="buyerAddress" placeholder="Delivery address (if delivery)" rows="3"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+          <button type="button" class="btn btn-outline" id="cancelCheckout">Cancel</button>
+          <button type="submit" class="btn btn-green">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ---------- SAMPLE PRODUCTS ----------
+    const products = [
+      {id:1,name:'Organic Tomatoes (1kg)',price:200,img:'https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:2,name:'Fresh Spinach (bundle)',price:80,img:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:3,name:'Carrots (1kg)',price:150,img:'https://images.unsplash.com/photo-1506801310323-534be5e7bb86?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
+      {id:4,name:'Coriander (bunch)',price:60,img:'https://images.unsplash.com/photo-1549888834-3f5f48d1f8f2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'}
+    ];
+
+    // ---------- RENDER PRODUCTS ----------
+    const grid = document.getElementById('productsGrid');
+    products.forEach(p => {
+      const el = document.createElement('div'); el.className='product';
+      el.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <div class="meta">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>${p.name}</strong>
+            <div class="price">KES ${p.price}</div>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <button class="btn btn-outline" data-id="${p.id}">Details</button>
+            <button class="btn btn-green" data-id="${p.id}">Add to cart</button>
+          </div>
+        </div>`;
+      grid.appendChild(el);
+    });
+
+    // ---------- CART LOGIC ----------
+    let cart = JSON.parse(localStorage.getItem('tf_cart')||'[]');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function saveCart(){ localStorage.setItem('tf_cart', JSON.stringify(cart)); renderCart(); }
+    function addToCart(id){
+      const prod = products.find(p=>p.id==id);
+      const existing = cart.find(c=>c.id==id);
+      if(existing) existing.qty++;
+      else cart.push({id:prod.id,name:prod.name,price:prod.price,qty:1});
+      saveCart(); showSuccess('Added to cart');
+    }
+    function removeFromCart(id){ cart = cart.filter(c=>c.id!=id); saveCart(); }
+    function changeQty(id,delta){ const it = cart.find(c=>c.id==id); if(!it) return; it.qty += delta; if(it.qty<=0) removeFromCart(id); saveCart(); }
+
+    function renderCart(){
+      cartItems.innerHTML='';
+      let total=0;
+      if(cart.length===0){ cartItems.innerHTML='<p style="color:var(--muted)">Your cart is empty.</p>' }
+      cart.forEach(it=>{
+        total += it.price * it.qty;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <div style="flex:1">
+            <div style="font-weight:700">${it.name}</div>
+            <div style="color:var(--muted);font-size:13px">KES ${it.price} × ${it.qty}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button class="btn btn-outline" data-action="inc" data-id="${it.id}">+</button>
+            <button class="btn btn-outline" data-action="dec" data-id="${it.id}">-</button>
+          </div>`;
+        cartItems.appendChild(row);
+      });
+      cartTotalEl.innerText = total;
+      cartCount.innerText = cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    // attach add-to-cart buttons
+    document.addEventListener('click', e=>{
+      if(e.target.matches('.btn.btn-green') && e.target.dataset.id){ addToCart(Number(e.target.dataset.id)); }
+      if(e.target.id==='cartBtn'){ cartDrawer.style.display = cartDrawer.style.display==='block' ? 'none' : 'block'; renderCart(); }
+      if(e.target.dataset.action==='inc'){ changeQty(Number(e.target.dataset.id), 1); }
+      if(e.target.dataset.action==='dec'){ changeQty(Number(e.target.dataset.id), -1); }
+      if(e.target.id==='checkoutBtn'){ if(cart.length===0){ alert('Cart is empty'); } else showCheckout(); }
+    });
+
+    // initial render
+    renderCart();
+
+    // ---------- CHECKOUT ----------
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutForm = document.getElementById('checkoutForm');
+    function showCheckout(){ checkoutModal.style.display='flex'; }
+    document.getElementById('cancelCheckout').addEventListener('click', ()=>checkoutModal.style.display='none');
+
+    checkoutForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const fulfil = document.getElementById('fulfillment').value;
+      const address = document.getElementById('buyerAddress').value.trim();
+      // create order object (would be sent to server in real app)
+      const order = {id:Date.now(), name, phone, fulfil, address, items:cart, total:cart.reduce((s,i)=>s+i.price*i.qty,0)};
+      console.log('Order:', order);
+      // simulate success
+      cart = []; saveCart(); checkoutModal.style.display='none'; showSuccess('Order placed successfully! We will contact you.');
+    });
+
+    // ---------- CONTACT FORM ----------
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      // In a live site you'd POST this to your server. For now open mail client
+      const mailto = `mailto:alex@turkanafreshfoods.co.ke?subject=Website%20Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\n' + 'Contact: ' + email)}`;
+      window.location.href = mailto;
+    });
+
+    // ---------- SUCCESS BAR ----------
+    function showSuccess(text='Saved'){ const bar = document.getElementById('successBar'); bar.innerText = text; bar.style.display='block'; setTimeout(()=>bar.style.display='none',3200); }
+
+    // small UX: close drawer on outside click
+    document.addEventListener('click', e=>{
+      if(!cartDrawer.contains(e.target) && !cartBtn.contains(e.target) && cartDrawer.style.display==='block') cartDrawer.style.display='none';
+    });
+
+  </script>
+</body>
+</html>

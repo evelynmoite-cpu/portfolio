@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Matching Game — Fixed</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg,#f093fb,#f5576c);
+      color: #fff;
+    }
+    #game {
+      width: 100%;
+      max-width: 520px;
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    h1 { margin: 0 0 18px; font-size: 1.8rem; text-shadow: 1px 1px 6px rgba(0,0,0,0.25); }
+    #color-word { font-size: 2rem; font-weight: 700; margin: 12px 0 18px; min-height: 2.4em; }
+    .color-buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
+    .btn {
+      width:72px; height:72px; border-radius:50%;
+      border:3px solid #fff; cursor:pointer; transition: transform .14s, box-shadow .14s;
+      outline: none;
+    }
+    .btn:disabled { opacity:.45; cursor: not-allowed; transform:none; box-shadow:none; }
+    .btn:hover:not(:disabled) { transform: scale(1.12); box-shadow: 0 0 18px rgba(255,255,255,0.7); }
+    #score, #timer { margin-top:6px; font-size:1rem; }
+    #controls { margin-top:14px; }
+    #start-btn {
+      padding:10px 18px; border-radius:22px; border:none; cursor:pointer;
+      background:#fff; color:#f5576c; font-weight:600;
+    }
+    #start-btn:disabled { opacity:.7; cursor:not-allowed; transform:none; }
+
+    /* Popup: when hidden should not intercept clicks */
+    .popup {
+      position: fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      background: rgba(0,0,0,0.55); visibility:hidden; opacity:0; pointer-events:none;
+      transition: opacity .28s ease, visibility .28s;
+    }
+    .popup.active { visibility:visible; opacity:1; pointer-events:auto; }
+    .card {
+      width:320px; background:#fff; color:#222; border-radius:14px; padding:22px;
+      text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.35); transform-origin:center;
+      animation: cardPop .32s ease;
+    }
+    @keyframes cardPop { from{ transform: scale(.85); opacity:0 } to { transform: scale(1); opacity:1 } }
+    .stars { display:flex; justify-content:center; gap:6px; margin:10px 0; }
+    .star { font-size:24px; transform:scale(0); opacity:0; animation: starPop .36s ease forwards; }
+    .star:nth-child(2){ animation-delay:.12s } .star:nth-child(3){ animation-delay:.24s }
+    @keyframes starPop { to { transform:scale(1); opacity:1 } }
+
+    .meta { margin-top:8px; color:#444; }
+    .play-again { margin-top:12px; padding:8px 14px; border-radius:18px; border:none; background:#f5576c; color:#fff; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h1>🎨 Color Matching Game</h1>
+    <div id="color-word">Press Start!</div>
+
+    <div class="color-buttons" id="colorButtons">
+      <button class="btn" id="red" style="background:red" aria-label="red color"></button>
+      <button class="btn" id="blue" style="background:blue" aria-label="blue color"></button>
+      <button class="btn" id="green" style="background:green" aria-label="green color"></button>
+      <button class="btn" id="yellow" style="background:yellow" aria-label="yellow color"></button>
+      <button class="btn" id="purple" style="background:purple" aria-label="purple color"></button>
+    </div>
+
+    <div id="score">Score: 0</div>
+    <div id="timer">Time: 30s</div>
+
+    <div id="controls">
+      <button id="start-btn">Start Game</button>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
+      <h2 id="congratsTitle">🎉 Congratulations!</h2>
+      <div class="stars" id="stars"></div>
+      <div class="meta" id="finalScore">Score: 0</div>
+      <div class="meta" id="highScore">High Score: 0</div>
+      <div class="meta" id="duration">Duration: 0s</div>
+      <button class="play-again" id="play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const colors = ["red","blue","green","yellow","purple"];
+    const colorWordEl = document.getElementById('color-word');
+    const scoreEl = document.getElementById('score');
+    const timerEl = document.getElementById('timer');
+    const startBtn = document.getElementById('start-btn');
+    const popup = document.getElementById('popup');
+    const starsEl = document.getElementById('stars');
+    const finalScoreEl = document.getElementById('finalScore');
+    const highScoreEl = document.getElementById('highScore');
+    const durationEl = document.getElementById('duration');
+    const playAgainBtn = document.getElementById('play-again');
+    const colorButtons = Array.from(document.querySelectorAll('.btn'));
+
+    // State
+    let score = 0;
+    let timeLeft = 30;
+    let countdownId = null;
+    let startTime = null;
+    let currentColor = null;
+    let highScore = Number(localStorage.getItem('colorGameHighScore') || 0);
+    let running = false;
+
+    // Utility
+    function randColor() { return colors[Math.floor(Math.random()*colors.length)]; }
+
+    function setButtonsEnabled(enabled) {
+      colorButtons.forEach(b => b.disabled = !enabled);
+    }
+
+    function newRound() {
+      // pick the color word (meaning) and random text color (could be same)
+      const wordColor = randColor();
+      const textColor = randColor();
+      currentColor = wordColor;
+      colorWordEl.textContent = wordColor.toUpperCase();
+      colorWordEl.style.color = textColor;
+    }
+
+    function updateDisplays() {
+      scoreEl.textContent = `Score: ${score}`;
+      timerEl.textContent = `Time: ${timeLeft}s`;
+    }
+
+    function startGame() {
+      // defensive: clear any previous interval
+      if (countdownId) {
+        clearInterval(countdownId);
+        countdownId = null;
+      }
+
+      score = 0;
+      timeLeft = 30;
+      running = true;
+      startTime = new Date();
+      updateDisplays();
+      popup.classList.remove('active');
+      startBtn.textContent = 'Playing...';
+      startBtn.disabled = true;
+      setButtonsEnabled(true);
+      newRound();
+
+      // countdown
+      countdownId = setInterval(() => {
+        timeLeft--;
+        if (timeLeft < 0) timeLeft = 0;
+        updateDisplays();
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      if (!running) return; // prevent multiple calls
+      running = false;
+
+      if (countdownId) {
+        clearInterval(countdownId);
+        countdownId = null;
+      }
+      setButtonsEnabled(false);
+      startBtn.disabled = false;
+      startBtn.textContent = 'Start Game';
+
+      // compute duration safely
+      const endTime = startTime ? new Date() : null;
+      const duration = startTime && endTime ? Math.round((endTime - startTime)/1000) : 0;
+
+      // update high score
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('colorGameHighScore', String(highScore));
+      }
+
+      // populate popup
+      finalScoreEl.textContent = `Score: ${score}`;
+      highScoreEl.textContent = `High Score: ${highScore}`;
+      durationEl.textContent = `Duration: ${duration}s`;
+
+      // stars logic: 3 stars >=20, 2 stars >=10, else 1 star
+      starsEl.innerHTML = '';
+      const starsCount = score >= 20 ? 3 : (score >= 10 ? 2 : 1);
+      for (let i=0;i<starsCount;i++){
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.textContent = '⭐';
+        // small stagger effect via inline style
+        s.style.animationDelay = `${i*0.12}s`;
+        starsEl.appendChild(s);
+      }
+
+      // show popup
+      popup.classList.add('active');
+      // set colorWord to Game Over
+      colorWordEl.textContent = 'Game Over!';
+      colorWordEl.style.color = '#ffffff';
+    }
+
+    // color button clicks
+    colorButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!running || timeLeft <= 0) return;
+        if (!currentColor) return;
+
+        if (btn.id === currentColor) {
+          score++;
+        } else {
+          // penalty
+          timeLeft = Math.max(0, timeLeft - 2);
+          if (timeLeft === 0) {
+            updateDisplays();
+            endGame();
+            return;
+          }
+        }
+        newRound();
+        updateDisplays();
+      });
+    });
+
+    // start / replay handlers
+    startBtn.addEventListener('click', startGame);
+    playAgainBtn.addEventListener

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ever Beauty — Service</title>
+<style>
+  :root{--accent:#f8c6d8;--accent2:#ffe9f0;--muted:#6b6b6b;--card:#fff;--radius:12px;--shadow:0 14px 34px rgba(11,11,11,0.08);font-family:Inter,system-ui,Arial}
+  *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff 0%,#fff7f9 100%);color:#222}
+  .container{max-width:1000px;margin:0 auto;padding:28px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:12px}
+  .service-hero{display:flex;gap:20px;align-items:center;background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+  .service-hero img{width:320px;height:220px;object-fit:cover;border-radius:10px}
+  .service-info h1{margin:0 0 10px;color:#d94f8c}
+  .options{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .opt{background:linear-gradient(180deg, #fff, #fff7fb);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04)}
+  .opt input[type=radio]{margin-right:8px}
+  .bottom{display:flex;gap:12px;align-items:center;margin-top:20px}
+  .btn{padding:12px 16px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 24px rgba(0,0,0,0.08)}
+  .ghost{background:#fff;border:1px solid rgba(0,0,0,0.06;padding:12px 16px;border-radius:12px;cursor:pointer}
+  .summary{background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+  @media(max-width:800px){.service-hero{flex-direction:column}.service-hero img{width:100%;height:220px}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo"><div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,#f8c6d8,#ffe9f0);display:flex;align-items:center;justify-content:center">EB</div><div style="font-weight:700">Ever Beauty</div></div>
+      <nav><a href="index.html">Home</a></nav>
+    </header>
+
+    <main>
+      <!-- We'll read the service name from the query string -->
+      <section class="service-hero">
+        <img id="svcImg" src="images/services/hair.jpg" alt="service image">
+        <div class="service-info">
+          <h1 id="svcTitle">Service</h1>
+          <p id="svcDesc" style="color:var(--muted)">Choose your package and preferred stylist. Then continue to payment to secure your booking.</p>
+
+          <div style="margin-top:12px">
+            <strong>Choose package</strong>
+            <div class="options" id="options">
+              <!-- options injected by JS -->
+            </div>
+          </div>
+
+          <div class="bottom">
+            <div class="summary">
+              <div><strong>Selected:</strong> <span id="selName">—</span></div>
+              <div><strong>Amount:</strong> KES <span id="selAmt">0</span></div>
+            </div>
+            <div style="flex:1"></div>
+            <button class="btn" id="continueBtn">Continue to Payment</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+/* SERVICE PAGE LOGIC
+   - reads ?service=... from URL
+   - shows service-specific options (creative examples)
+   - clicking Continue -> navigate to payment.html with chosen service and amount as query params
+*/
+
+// helper to read query params
+function qp(name){ const u=new URL(window.location); return u.searchParams.get(name); }
+
+const service = qp('service') || 'Hair Styling';
+document.getElementById('svcTitle').innerText = service;
+
+// set a default image based on service
+const mapImg = {
+  'Hair Styling':'images/services/hair.jpg',
+  'Nail Care':'images/services/nails.jpg',
+  'Facial Treatment':'images/services/facial.jpg',
+  'Massage Therapy':'images/services/massage.jpg',
+  'Makeup & Beauty':'images/services/makeup.jpg'
+};
+document.getElementById('svcImg').src = mapImg[service] || 'images/services/hair.jpg';
+
+// sample options for each service (name + price)
+const optionsByService = {
+  'Hair Styling': [
+    {name:'Quick Trim', price:800},
+    {name:'Blow-dry & Style', price:1200},
+    {name:'Cut & Color Package', price:3500}
+  ],
+  'Nail Care': [
+    {name:'Classic Manicure', price:900},
+    {name:'Gel Manicure', price:1500},
+    {name:'Mani + Pedi Combo', price:2200}
+  ],
+  'Facial Treatment': [
+    {name:'Express Facial (30m)', price:1800},
+    {name:'Signature Facial (60m)', price:3500},
+    {name:'Hydrating & Brightening', price:4200}
+  ],
+  'Massage Therapy': [
+    {name:'Aromatherapy (45m)', price:2000},
+    {name:'Deep Tissue (60m)', price:3200},
+    {name:'Couples Massage (90m)', price:6000}
+  ],
+  'Makeup & Beauty': [
+    {name:'Day Glam', price:2000},
+    {name:'Bridal Trial', price:4000},
+    {name:'Full Bridal Package', price:9000}
+  ]
+};
+
+// render options
+const opts = optionsByService[service] || optionsByService['Hair Styling'];
+const optsContainer = document.getElementById('options');
+opts.forEach((o,idx)=>{
+  const div = document.createElement('div');
+  div.className = 'opt';
+  div.innerHTML = `<label><input type="radio" name="opt" value="${o.price}" data-label="${o.name}" ${idx===0? 'checked':''}> <strong>${o.name}</strong> — KES ${o.price}</label>`;
+  optsContainer.appendChild(div);
+});
+
+// update selected summary
+function updateSummary(){
+  const checked = document.querySelector('input[name="opt"]:checked');
+  const label = checked ? checked.dataset.label : '—';
+  const price = checked ? checked.value : 0;
+  document.getElementById('selName').innerText = label;
+  document.getElementById('selAmt').innerText = parseInt(price,10).toLocaleString();
+}
+optsContainer.addEventListener('change', updateSummary);
+updateSummary();
+
+// continue to payment (send service, option, amount in query params)
+document.getElementById('continueBtn').addEventListener('click', ()=>{
+  const checked = document.querySelector('input[name="opt"]:checked');
+  if(!checked){ alert('Please choose a package'); return; }
+  const chosenLabel = checked.dataset.label;
+  const amount = checked.value;
+  const url = `payment.html?service=${encodeURIComponent(service)}&option=${encodeURIComponent(chosenLabel)}&amount=${encodeURIComponent(amount)}`;
+  // flair: small pulse
+  document.getElementById('continueBtn').style.transform='scale(.98)';
+  setTimeout(()=> location.href = url, 160);
+});
+</script>
+</body>
+</html>

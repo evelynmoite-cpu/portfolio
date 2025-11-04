@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ever Beauty — Payment</title>
+<style>
+  :root{--accent:#f8c6d8;--accent2:#ffe9f0;--muted:#6b6b6b;--card:#fff;--radius:12px;--shadow:0 14px 34px rgba(11,11,11,0.08);font-family:Inter,system-ui,Arial}
+  *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff 0%,#fff7f9 100%);color:#222}
+  .container{max-width:760px;margin:0 auto;padding:28px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+  .summary{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+  .summary img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+  form{margin-top:20px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+  label{display:block;margin-top:10px;color:var(--muted)}
+  input,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-top:6px}
+  .pay-methods{display:flex;gap:10px;margin-top:12px}
+  .pm{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);text-align:center;cursor:pointer}
+  .pm.active{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+  .pay-btn{margin-top:14px;padding:12px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer}
+  .note{color:var(--muted);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header><div style="font-weight:700">Ever Beauty</div><nav><a href="index.html">Home</a></nav></header>
+
+  <main>
+    <h2>Confirm & Pay</h2>
+    <div class="summary" id="summaryBox">
+      <img id="svcImg" src="images/services/hair.jpg" alt="service image">
+      <div>
+        <div><strong id="svcTitle">Service</strong></div>
+        <div style="color:var(--muted)" id="svcOption">Option</div>
+        <div style="margin-top:8px"><strong>Amount:</strong> KES <span id="svcAmount">0</span></div>
+      </div>
+    </div>
+
+    <form id="paymentForm">
+      <label for="name">Your name</label>
+      <input id="name" required placeholder="Full name">
+
+      <label for="phone">Phone (for M-Pesa)</label>
+      <input id="phone" required placeholder="07XXXXXXXX">
+
+      <div class="note">Choose payment method (demo). M-Pesa flow will simulate an STK push.</div>
+      <div class="pay-methods">
+        <div class="pm active" data-method="mpesa" id="pmMpesa">M-Pesa</div>
+        <div class="pm" data-method="card" id="pmCard">Card</div>
+      </div>
+
+      <div id="cardFields" style="display:none">
+        <label>Card number</label>
+        <input id="cardNumber" placeholder="4242 4242 4242 4242">
+        <div style="display:flex;gap:8px">
+          <input id="cardExp" placeholder="MM/YY" style="flex:1">
+          <input id="cardCvc" placeholder="CVC" style="flex:.6">
+        </div>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay now</button>
+      <div id="msg" style="margin-top:12px;color:var(--muted)"></div>
+    </form>
+  </main>
+</div>
+
+<script>
+/* PAYMENT PAGE LOGIC
+   - read service, option, amount from query params
+   - show on summary
+   - choose payment method
+   - simulate payment (M-Pesa STK Push or card)
+*/
+function qp(name){ const u=new URL(window.location); return u.searchParams.get(name); }
+const svc = qp('service') || 'Hair Styling';
+const opt = qp('option') || 'Package';
+const amt = qp('amount') || '0';
+
+document.getElementById('svcTitle').innerText = svc;
+document.getElementById('svcOption').innerText = opt;
+document.getElementById('svcAmount').innerText = parseInt(amt,10).toLocaleString();
+
+// choose image (same mapping as service page)
+const mapImg = {
+  'Hair Styling':'images/services/hair.jpg',
+  'Nail Care':'images/services/nails.jpg',
+  'Facial Treatment':'images/services/facial.jpg',
+  'Massage Therapy':'images/services/massage.jpg',
+  'Makeup & Beauty':'images/services/makeup.jpg'
+};
+document.getElementById('svcImg').src = mapImg[svc] || 'images/services/hair.jpg';
+
+// payment method toggle
+let method = 'mpesa';
+document.getElementById('pmMpesa').addEventListener('click', ()=>{
+  method='mpesa'; toggleMethod();
+});
+document.getElementById('pmCard').addEventListener('click', ()=>{
+  method='card'; toggleMethod();
+});
+function toggleMethod(){
+  document.getElementById('pmMpesa').classList.toggle('active', method==='mpesa');
+  document.getElementById('pmCard').classList.toggle('active', method==='card');
+  document.getElementById('cardFields').style.display = method==='card' ? 'block' : 'none';
+}
+
+// simulate payment on submit
+document.getElementById('paymentForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if(!name || !phone){ document.getElementById('msg').innerText = 'Please fill name and phone.'; return; }
+
+  document.getElementById('msg').innerText = 'Processing...';
+  // fake delay
+  await sleep(1200);
+
+  if(method === 'mpesa'){
+    // simulate STK push
+    document.getElementById('msg').innerText = `STK Push sent to ${phone} (simulated). Confirm on your phone.`;
+    await sleep(900);
+    document.getElementById('msg').innerText = `Payment confirmed — Booking complete for ${svc} (${opt}).`;
+    // in real integration: call server -> Safaricom Daraja -> STK push -> callback, etc.
+    setTimeout(()=> alert('Booking confirmed — demo.'), 900);
+  } else {
+    // simulate card charge
+    document.getElementById('msg').innerText = 'Charging card (simulated)...';
+    await sleep(900);
+    document.getElementById('msg').innerText = 'Card payment successful — Booking complete!';
+    setTimeout(()=> alert('Booking & payment complete — demo.'), 700);
+  }
+});
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+</script>
+</body>
+</html>

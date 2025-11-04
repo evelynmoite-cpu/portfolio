@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+header.hero {
+  background: url('image/background.jpg') center/cover no-repeat;
+  text-align: center;
+  color: white;
+  padding: 100px 20px;
+}
+
+.logo {
+  width: 100px;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+h1, h2, h3 {
+  color: #0b0709;
+}
+
+.AboutUs {  
+  text-align: center;
+  padding: 40px 10%;
+  background: image('image/combs.jpg') cover;
+
+  
+}
+
+.services {
+  padding: 60px 10%;
+  text-align: center;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.service-card {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.4s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.service-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 160px;
+  object-fit: cover;
+}
+
+
+
+button {
+  background: #1efa5c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #b63e78;
+}
+
+/* Sub pages */
+.sub-header {
+  background-image: image('image/bg.jpg');
+  color: white;
+  padding: 50px 0;
+  text-align: center;
+}
+
+.service-options, .payment-section {
+  padding: 50px 10%;
+  text-align: center;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.continue-btn, .pay-btn {
+  background: s#0863f5;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.continue-btn:hover, .pay-btn:hover {
+  background: #2ef259;
+}
+.success-card {
+  display: none;
+  background: #eb9ccf;
+  color: #155724;
+  border: 2px solid #b6f0c0;
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  animation: slideUp 0.8s ease;
+}
+
+.success-card h2 {
+  margin-top: 0;
+  color: #28a745;
+  animation: popIn 0.7s ease;
+}
+
+.receipt-details p {
+  margin: 8px 0;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Green Pay Now Button */
+#paymentForm .btn {
+  background-color: #28a745; /* Green */
+  color: white;
+  border: none;
+  transition: 0.3s;
+}
+
+#paymentForm .btn:hover {
+  background-color: #34ce57; /* Lighter green */
+  transform: scale(1.05);
+}

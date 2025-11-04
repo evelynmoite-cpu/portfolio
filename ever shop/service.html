@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Service | Ever Beauty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="sub-header">
+    <h1 id="serviceTitle">Service Details</h1>
+  </header>
+
+  <section class="service-options">
+    <h2>Choose your preferred package</h2>
+    <form id="serviceForm">
+      <select id="serviceOption" required>
+        <option value="">-- Select an Option --</option>
+        <option value="Basic">Basic Package - KES 1000</option>
+        <option value="Premium">Premium Package - KES 2000</option>
+        <option value="Luxury">Luxury Package - KES 3500</option>
+      </select>
+      <button type="submit" class="continue-btn">Continue to Payment</button>
+
+      <h2>When would you like to come?</h2>
+      <label for="date">Date:</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Time:</label>
+      <input type="time" id="time" required>
+
+      <button type="submit" class="btn pulse">Continue to Payment</button>
+
+
+
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

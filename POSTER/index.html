@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turkana Nights</title>
+  <style>
+    :root{
+      --bg1: #05040a;
+      --accent: #ff6b6b;
+      --accent2: #7afcff;
+      --glass: rgba(255,255,255,0.06);
+      --text: #f3f4f6;
+      --muted: rgba(243,244,246,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, #071127 0%, transparent 20%),
+                  radial-gradient(800px 400px at 90% 80%, #2b0b28 0%, transparent 20%),
+                  linear-gradient(180deg,var(--bg1),#111018 80%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    /* Poster container */
+    .poster{
+      width:900px; max-width:94vw; height:1300px; max-height:94vh;
+      position:relative; overflow:hidden; border-radius:28px; padding:48px;
+      box-shadow: 0 30px 80px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    /* Top logo/title */
+    .topbar{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:14px;align-items:center}
+    .logo-badge{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b0b0b}
+    .logo-title{font-size:22px;letter-spacing:1px}
+    .top-info{color:var(--muted);font-size:14px}
+
+    /* Main headline */
+    .headline{margin-top:36px;font-size:84px;line-height:0.9;font-weight:800;letter-spacing:-2px;text-transform:uppercase}
+    .sub{margin-top:6px;color:var(--muted);font-size:15px}
+
+    /* Poster art placeholder */
+    .art{
+      margin-top:28px; height:420px; border-radius:18px; overflow:hidden; position:relative; display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(circle at 20% 20%, rgba(122,252,255,0.07), transparent 10%),
+                  radial-gradient(circle at 80% 80%, rgba(255,107,107,0.06), transparent 12%);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Floating text/artist names */
+    .artists{position:absolute;left:26px;bottom:24px;color:var(--text);font-weight:700;font-size:28px}
+    .artists small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+
+    /* Decorative glowing lights */
+    .light{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.9;mix-blend-mode:screen}
+
+    /* Tickets / CTA */
+    .info-row{display:flex;gap:18px;align-items:center;margin-top:22px}
+    .pill{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .big-cta{margin-left:auto;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#08060a;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+
+    /* Particles */
+    .particle{position:absolute;width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.06);box-shadow:0 0 10px rgba(255,255,255,0.02)}
+
+    /* Footer */
+    .footer{position:absolute;bottom:20px;left:48px;right:48px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+
+    /* Responsive tweaks */
+    @media (max-width:700px){
+      .headline{font-size:44px}
+      .art{height:240px}
+      .poster{padding:20px}
+    }
+
+    /* small accessibility focus states */
+    button:focus{outline:2px solid rgba(255,255,255,0.12);outline-offset:3px}
+
+  </style>
+</head>
+<body>
+  <div class="poster" id="poster">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-badge">  <img src="images/img1.jpg" alt="logo" srcset="logo-badge image" style="width: 50px;height: 50px;border-radius:12px;object-fit:cover;object-position:center">
+</div>
+        <div>
+          <div class="logo-title">TURKANA Nights</div>
+          <div class="top-info">Live • Oct 25, 2025 • Tamasha Eldoret</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <button id="soundToggle" class="pill" aria-pressed="false">🔈 Sound</button>
+        <button id="shareBtn" class="pill" title="Share poster (copy link)">⤴ Share</button>
+      </div>
+    </div>
+
+    <h1 class="headline" data-parallax="0.06">Turkana Night</h1>
+    <div class="sub" data-parallax="0.11">An electrifying night of synth, beats & glow</div>
+
+    <div class="art" id="art">
+      <!-- Glowing lights will be injected -->
+      <div class="artists" data-parallax="0.22">Main: <strong>VALORA</strong><small>with guests DJ KITO + LUME</small></div>
+
+      <!-- decorative floating artist name -->
+      <div id="floatingName" style="position:absolute;right:20px;top:18%;font-weight:800;font-size:46px;opacity:0.12;transform:translateZ(0);">VALORA</div>
+
+      <!-- particles -->
+    </div>
+
+    <div class="info-row">
+      <div class="pill">Doors: 7:00 PM</div>
+      <div class="pill">Ages: 18+</div>
+      <button class="big-cta" id="tickets">Buy Tickets</button>
+    </div>
+
+    <div class="footer">
+      <div>Powered by Tamasha Events</div>
+      <div>Tickets from KES 2,500</div>
+    </div>
+
+    <!-- audio element (replace src with your chosen track) -->
+    <audio id="bgAudio" loop preload="auto">
+      <!-- Replace the src with your audio file or streaming URL -->
+      <source src="audio/Mac Voice.html" type="audio/">
+      
+    </audio>
+
+  </div>
+
+  <script>
+    /* ------------------------
+       Interactive behaviors
+       - mouse parallax for layers
+       - floating animation for name and particles
+       - glowing lights that drift
+       - sound toggle
+    ------------------------*/
+
+    const poster = document.getElementById('poster');
+    const layers = poster.querySelectorAll('[data-parallax]');
+    const art = document.getElementById('art');
+    const floating = document.getElementById('floatingName');
+
+    // create lights
+    const lights = [];
+    function makeLight(x,y,size,color,alpha){
+      const el = document.createElement('div');
+      el.className='light';
+      el.style.width = size+'px';
+      el.style.height = size+'px';
+      el.style.left = x+'%';
+      el.style.top = y+'%';
+      el.style.background = color;
+      el.style.opacity = alpha;
+      art.appendChild(el);
+      lights.push({el, baseX:x, baseY:y, speed:Math.random()*0.7+0.2, phase:Math.random()*Math.PI*2});
+    }
+
+    makeLight(12,20,220,'radial-gradient(circle at 30% 30%, rgba(122,252,255,0.9), rgba(122,252,255,0.0))',0.95);
+    makeLight(82,72,300,'radial-gradient(circle at 40% 40%, rgba(255,107,107,0.95), rgba(255,107,107,0.0))',0.9);
+    makeLight(50,40,160,'radial-gradient(circle at 40% 40%, rgba(255,255,255,0.35), rgba(255,255,255,0.0))',0.65);
+
+    // create particles
+    for(let i=0;i<40;i++){
+      const p = document.createElement('div');
+      p.className='particle';
+      p.style.left = (Math.random()*92+2) + '%';
+      p.style.top = (Math.random()*72+12) + '%';
+      p.style.opacity = (Math.random()*0.4+0.02).toFixed(2);
+      p.dataset.speed = (Math.random()*0.6+0.2).toFixed(2);
+      art.appendChild(p);
+    }
+
+    // mouse move parallax
+    let mouseX=0, mouseY=0;
+    function onMove(e){
+      const rect = poster.getBoundingClientRect();
+      const x = ((e.clientX || (e.touches && e.touches[0].clientX)) - rect.left) / rect.width - 0.5;
+      const y = ((e.clientY || (e.touches && e.touches[0].clientY)) - rect.top) / rect.height - 0.5;
+      mouseX = x; mouseY = y;
+    }
+    poster.addEventListener('mousemove', onMove);
+    poster.addEventListener('touchmove', onMove, {passive:true});
+
+    // scroll-based subtle transform
+    function onScroll(){
+      const sc = window.scrollY || window.pageYOffset;
+      // scale headline slightly when scrolled
+      const head = poster.querySelector('.headline');
+      const scale = 1 + Math.min(sc/2000, 0.08);
+      head.style.transform = `scale(${scale}) translateZ(0)`;
+    }
+    window.addEventListener('scroll', onScroll);
+
+    // audio control
+    const audio = document.getElementById('bgAudio');
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', ()=>{
+      if(!audio.src){
+        // friendly fallback if no src provided
+        alert('No audio source set. Replace the <source> src in the HTML with a music file URL to enable background sound.');
+        return;
+      }
+      if(audio.paused){
+        audio.play();
+        soundToggle.textContent='🔊 Sound On';
+        soundToggle.setAttribute('aria-pressed','true');
+      } else { audio.pause(); soundToggle.textContent='🔈 Sound'; soundToggle.setAttribute('aria-pressed','false'); }
+    });
+
+    // share (copy a dummy link) — in real usage replace with app's link
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', async ()=>{
+      const url = location.href;
+      try{ await navigator.clipboard.writeText(url); shareBtn.textContent='✓ Copied'; setTimeout(()=>shareBtn.textContent='⤴ Share',1200);}catch(e){alert('Copy failed — try selecting the URL');}
+    });
+
+    // animate loop
+    let last=0;
+    function raf(t){
+      const dt = (t-last)/1000; last=t;
+
+      // parallax for labeled layers
+      layers.forEach(l=>{
+        const depth = parseFloat(l.getAttribute('data-parallax')||0.12);
+        const tx = -(mouseX*depth*60).toFixed(2);
+        const ty = -(mouseY*depth*40).toFixed(2);
+        l.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+      });
+
+      // floating name subtle bob
+      const time = t/1000;
+      floating.style.transform = `translateY(${Math.sin(time*0.9)*6}px) translateX(${Math.cos(time*0.7)*3}px)`;
+      floating.style.opacity = 0.12 + 0.02*Math.sin(time*0.7);
+
+      // move particles slowly influenced by mouse
+      const parts = art.querySelectorAll('.particle');
+      parts.forEach((p,i)=>{
+        const s = parseFloat(p.dataset.speed||0.3);
+        const left = parseFloat(p.style.left);
+        const top = parseFloat(p.style.top);
+        const nx = left + (mouseX*0.04*s) + Math.sin(time*0.2 + i)*0.02;
+        const ny = top + (mouseY*0.03*s) + Math.cos(time*0.12 + i)*0.02;
+        p.style.left = (nx) + '%';
+        p.style.top = (ny) + '%';
+      });
+
+      // animate lights drifting
+      lights.forEach(lg=>{
+        lg.phase += dt*lg.speed*0.4;
+        const mx = Math.sin(lg.phase)*4;
+        const my = Math.cos(lg.phase*0.7)*3;
+        lg.el.style.left = (lg.baseX + mx) + '%';
+        lg.el.style.top = (lg.baseY + my) + '%';
+      });
+
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // keyboard accessibility: space toggles sound
+    window.addEventListener('keydown', (e)=>{
+      if(e.code==='Space'){ e.preventDefault(); soundToggle.click(); }
+    });
+
+    // initial hint for mobile users
+    if(('ontouchstart' in window) && window.innerWidth<720){
+      const hint = document.createElement('div');
+      hint.textContent='Tip: Drag your finger across the poster to move the lights';
+      hint.style.position='fixed'; hint.style.left='12px'; hint.style.bottom='12px'; hint.style.padding='8px 12px'; hint.style.background='rgba(0,0,0,0.5)'; hint.style.color='white'; hint.style.borderRadius='8px'; hint.style.fontSize='13px';
+      document.body.appendChild(hint);
+      setTimeout(()=>hint.remove(),5000);
+    }
+
+    // optional: clicking Buy Tickets scrolls to top and pulses poster
+    document.getElementById('tickets').addEventListener('click', ()=>{
+      poster.animate([{transform:'scale(1)'},{transform:'scale(0.99)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+  </script>
+
+</body>
+</html>
